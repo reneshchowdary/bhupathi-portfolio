@@ -34,7 +34,7 @@ const Navbar = () => {
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? 'bg-white shadow-lg' : 'bg-transparent'
+        isScrolled ? 'bg-[#0f0f1e]/95 backdrop-blur-lg shadow-lg shadow-indigo-500/10' : 'bg-transparent'
       }`}
     >
       <div className="container">
@@ -43,7 +43,7 @@ const Navbar = () => {
           <a
             href="#home"
             onClick={(e) => scrollToSection(e, '#home')}
-            className="text-xl md:text-2xl font-bold text-gray-900 hover:text-blue-500 transition-colors"
+            className="text-xl md:text-2xl font-bold bg-gradient-to-r from-indigo-400 to-purple-500 bg-clip-text text-transparent hover:from-indigo-300 hover:to-purple-400 transition-all"
           >
             {'<'}{name.split(' ')[0].toLowerCase()}{'/>'}
           </a>
@@ -55,34 +55,26 @@ const Navbar = () => {
                 key={link.name}
                 href={link.href}
                 onClick={(e) => scrollToSection(e, link.href)}
-                className="text-gray-700 hover:text-blue-500 font-medium transition-colors"
+                className="text-gray-300 hover:text-indigo-400 font-medium transition-colors relative group"
               >
                 {link.name}
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-indigo-400 to-purple-500 group-hover:w-full transition-all duration-300"></span>
               </a>
             ))}
             
-            {/* Theme Toggle Placeholder */}
-            <button
-              className="p-2 rounded-full hover:bg-gray-100 transition-colors"
-              aria-label="Toggle theme"
+            {/* Resume Button */}
+            <a
+              href="/resume.pdf"
+              download
+              className="px-6 py-2 rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-medium hover:from-indigo-600 hover:to-purple-700 transition-all duration-300 shadow-lg hover:shadow-indigo-500/50"
             >
-              <svg
-                className="w-6 h-6 text-yellow-500"
-                fill="currentColor"
-                viewBox="0 0 20 20"
-              >
-                <path
-                  fillRule="evenodd"
-                  d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"
-                  clipRule="evenodd"
-                />
-              </svg>
-            </button>
+              Resume
+            </a>
           </div>
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors"
+            className="md:hidden p-2 rounded-lg hover:bg-white/10 transition-colors text-gray-300"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle menu"
           >
@@ -120,17 +112,24 @@ const Navbar = () => {
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className="md:hidden py-4 bg-white rounded-lg shadow-lg mt-2">
+          <div className="md:hidden py-4 bg-[#1a1a2e] rounded-lg shadow-lg mt-2 border border-gray-800">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
                 onClick={(e) => scrollToSection(e, link.href)}
-                className="block px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-500 transition-colors"
+                className="block px-4 py-3 text-gray-300 hover:bg-white/10 hover:text-indigo-400 transition-colors"
               >
                 {link.name}
               </a>
             ))}
+            <a
+              href="/resume.pdf"
+              download
+              className="block mx-4 mt-2 px-4 py-2 text-center rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-medium"
+            >
+              Resume
+            </a>
           </div>
         )}
       </div>
